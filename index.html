@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA | Tecnología sin límites</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+    <div class="logo">NEXORA<span>.</span></div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#tienda">Tienda</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#contacto">Contacto</a>
+        <a href="audio.html#carrito">Carrito (<span id="cart-count">0</span>)</a>
+    </nav>
+
+    <a href="#tienda" class="nav-button">Explorar tienda</a>
+</header>
+
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <span class="hero-tag">EL FUTURO DE LA TECNOLOGÍA</span>
+
+        <h1>TECNOLOGÍA<br><span>SIN LÍMITES.</span></h1>
+
+        <p>Innovación que conecta con tu mundo.</p>
+
+        <a href="#tienda" class="hero-button">DESCUBRIR NEXORA</a>
+    </div>
+
+    <div class="hero-glow"></div>
+</section>
+
+<section class="products" id="tienda">
+    <div class="section-heading">
+        <span>EXPLORÁ NEXORA</span>
+        <h2>PRODUCTOS DESTACADOS</h2>
+        <p>Tecnología pensada para acompañarte.</p>
+    </div>
+
+    <div class="product-grid">
+        <a href="audio.html" class="product-card" id="audio" style="text-decoration: none; color: inherit; display: block;">
+            <div class="product-image">
+                <video autoplay muted loop playsinline>
+                    <source src="videos/auriculares.mp4" type="video/mp4">
+                </video>
+            </div>
+            <h3>Auriculares inalámbricos</h3>
+            <p>Ver modelos, colores, carrito y comprar.</p>
+            <span class="price">VER AUDIO →</span>
+        </a>
+
+        <a href="teclados.html" class="product-card" style="text-decoration: none; color: inherit; display: block;">
+            <div class="product-image">
+                <video autoplay muted loop playsinline>
+                    <source src="videos/teclado.mp4" type="video/mp4">
+                </video>
+            </div>
+            <h3>Teclados tecnológicos</h3>
+            <p>Precisión y comodidad.</p>
+            <span class="price">VER TECLADOS →</span>
+        </a>
+
+        <a href="mouse.html" class="product-card" style="text-decoration: none; color: inherit; display: block;">
+            <div class="product-image">
+                <video autoplay muted loop playsinline>
+                    <source src="videos/mouse.mp4" type="video/mp4">
+                </video>
+            </div>
+            <h3>Mouse inalámbricos</h3>
+            <p>Control en tus manos.</p>
+            <span class="price">VER MOUSE →</span>
+        </a>
+    </div>
+</section>
+
+<section class="categories" id="categorias">
+    <div class="section-heading">
+        <span>DESCUBRÍ NEXORA</span>
+        <h2>EXPLORÁ POR CATEGORÍA</h2>
+        <p>Encontrá la tecnología que necesitás.</p>
+    </div>
+
+    <div class="category-grid">
+        <a href="audio.html" class="category-card">
+            <div class="category-image">🎧</div>
+            <h3>AUDIO</h3>
+            <p>Sonido para cada momento.</p>
+        </a>
+
+        <a href="teclados.html" class="category-card">
+            <div class="category-image">⌨️</div>
+            <h3>TECLADOS</h3>
+            <p>Precisión para tu escritorio.</p>
+        </a>
+
+        <a href="mouse.html" class="category-card">
+            <div class="category-image">🖱️</div>
+            <h3>MOUSE</h3>
+            <p>Control inalámbrico ágil.</p>
+        </a>
+    </div>
+</section>
+
+<section class="contact" id="contacto">
+    <div class="section-heading">
+        <span>ESTAMOS CONECTADOS</span>
+        <h2>CONTACTÁ CON NEXORA</h2>
+        <p>¿Tenés alguna consulta? Estamos para ayudarte.</p>
+    </div>
+
+    <a href="https://www.instagram.com/nexorahx/" target="_blank" rel="noopener" class="contact-button">
+        <span>SEGUINOS EN INSTAGRAM</span>
+    </a>
+    <a href="https://wa.me/542664856038" target="_blank" rel="noopener" class="contact-button">
+        ESCRIBINOS POR WHATSAPP
+    </a>
+
+    <p class="contact-username">@nexorahx</p>
+</section>
+
+<footer class="footer">
+    <div class="footer-logo">NEXORA<span>.</span></div>
+    <p class="footer-slogan">Tecnología sin límites.</p>
+    <div class="footer-links">
+        <a href="https://www.instagram.com/nexorahx/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/542664856038" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="footer-line"></div>
+    <p class="footer-copy">© 2026 NEXORA. Todos los derechos reservados.</p>
+</footer>
+<script src="carrito.js"></script>
+</body>
+</html>
