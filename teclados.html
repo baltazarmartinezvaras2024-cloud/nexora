@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teclados | NEXORA</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .shop-box { max-width: 1000px; margin: 40px auto; padding: 25px; background: #0e1421; border: 1px solid rgba(22,140,255,0.3); border-radius: 14px; text-align: left; }
+        .controls-row { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin: 18px 0; }
+        select, input[type="number"] { padding: 10px 14px; border-radius: 6px; border: 1px solid #168cff; background: #05070d; color: #fff; }
+        .btn-buy { padding: 12px 22px; background: #087cff; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn-buy:hover { background: #0060d5; }
+        .cart-panel { margin-top: 30px; padding: 20px; background: #080b13; border-radius: 10px; border: 1px solid rgba(22,140,255,0.25); }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+        .review-card { background: #090e18; padding: 16px; border-radius: 10px; border: 1px solid rgba(22,140,255,0.18); }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">NEXORA<span>.</span></div>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="audio.html">Audio</a>
+        <a href="mouse.html">Mouse</a>
+        <a href="#carrito">Carrito (<span id="cart-count">0</span>)</a>
+    </nav>
+    <a href="index.html#categorias" class="nav-button">Categorías</a>
+</header>
+
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <span class="hero-tag">PRECISIÓN Y RESPUESTA</span>
+        <h1>TECLADOS<br><span>TECNOLÓGICOS.</span></h1>
+        <p>Elegí tu teclado, color y cantidad en NEXORA.</p>
+        <a href="#catalogo" class="hero-button">VER TECLADOS</a>
+    </div>
+    <div class="hero-glow"></div>
+</section>
+
+<section class="products" id="catalogo">
+    <div class="section-heading">
+        <span>COLECCIÓN NEXORA</span>
+        <h2>TECLADOS TECNOLÓGICOS</h2>
+        <p>Seleccioná modelo, color y cantidad para agregar al carrito.</p>
+    </div>
+
+    <div class="product-grid">
+        <div class="product-card">
+            <div class="product-image">
+                <video autoplay muted loop playsinline>
+                    <source src="videos/teclado.mp4" type="video/mp4">
+                </video>
+            </div>
+            <h3>Nexora Key 65 Wireless</h3>
+            <p>Compacto inalámbrico con respuesta rápida y teclas suaves.</p>
+            <span class="price">$48.000</span>
+            <div class="controls-row">
+                <select id="color-k65">
+                    <option value="Negro Mate">Negro Mate</option>
+                    <option value="Blanco Glacial">Blanco Glacial</option>
+                    <option value="Azul Nexora">Azul Nexora</option>
+                </select>
+                <input type="number" id="cant-k65" value="1" min="1" max="20" style="width:70px;">
+            </div>
+            <button class="btn-buy" onclick="agregarCarrito('Nexora Key 65 Wireless', 48000, 'color-k65', 'cant-k65')">Agregar al carrito</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <video autoplay muted loop playsinline>
+                    <source src="videos/teclado.mp4" type="video/mp4">
+                </video>
+            </div>
+            <h3>Nexora Tactile Pro</h3>
+            <p>Diseñado para programar, estudiar y jugar con comodidad.</p>
+            <span class="price">$64.000</span>
+            <div class="controls-row">
+                <select id="color-ktact">
+                    <option value="Negro Mate">Negro Mate</option>
+                    <option value="Gris Grafito">Gris Grafito</option>
+                </select>
+                <input type="number" id="cant-ktact" value="1" min="1" max="20" style="width:70px;">
+            </div>
+            <button class="btn-buy" onclick="agregarCarrito('Nexora Tactile Pro', 64000, 'color-ktact', 'cant-ktact')">Agregar al carrito</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <video autoplay muted loop playsinline>
+                    <source src="videos/teclado.mp4" type="video/mp4">
+                </video>
+            </div>
+            <h3>Nexora Slim Desk</h3>
+            <p>Perfil bajo, batería de larga duración y conexión estable.</p>
+            <span class="price">$39.000</span>
+            <div class="controls-row">
+                <select id="color-kslim">
+                    <option value="Blanco Glacial">Blanco Glacial</option>
+                    <option value="Plata">Plata</option>
+                </select>
+                <input type="number" id="cant-kslim" value="1" min="1" max="20" style="width:70px;">
+            </div>
+            <button class="btn-buy" onclick="agregarCarrito('Nexora Slim Desk', 39000, 'color-kslim', 'cant-kslim')">Agregar al carrito</button>
+        </div>
+    </div>
+
+    <div class="shop-box" id="carrito">
+        <h3>Carrito y compra</h3>
+        <div class="cart-panel">
+            <ul id="cart-items" style="list-style:none; margin-bottom:15px;">
+                <li>Tu carrito está vacío.</li>
+            </ul>
+            <p><strong>Total: $<span id="cart-total">0</span></strong></p>
+
+            <div class="controls-row" style="justify-content:flex-start; margin-top:15px;">
+                <label for="medio-pago">Medio de pago:</label>
+                <select id="medio-pago">
+                    <option value="Transferencia bancaria">Transferencia bancaria</option>
+                    <option value="Mercado Pago">Mercado Pago</option>
+                    <option value="Tarjeta de débito / crédito">Tarjeta de débito / crédito</option>
+                    <option value="Efectivo (acordar entrega)">Efectivo (acordar entrega)</option>
+                </select>
+                <button class="btn-buy" onclick="finalizarCompra()">Comprar ahora</button>
+            </div>
+            <p id="compra-msg" style="color:#168cff; margin-top:12px;"></p>
+        </div>
+
+        <h3 style="margin-top:35px;">Dejá tu reseña</h3>
+        <form id="form-resena-real" style="display:flex; flex-direction:column; gap:12px; margin-top:14px; background:#080b13; padding:18px; border-radius:10px; border:1px solid rgba(22,140,255,0.25);">
+            <div style="display:flex; flex-wrap:wrap; gap:12px;">
+                <input id="resena-nombre" type="text" placeholder="Tu nombre" required style="flex:1; min-width:180px; padding:10px 12px; border-radius:6px; border:1px solid #168cff; background:#05070d; color:#fff;">
+                <select id="resena-estrellas" style="padding:10px 12px; border-radius:6px; border:1px solid #168cff; background:#05070d; color:#fff;">
+                    <option value="5">★★★★★ (5 estrellas)</option>
+                    <option value="4">★★★★☆ (4 estrellas)</option>
+                    <option value="3">★★★☆☆ (3 estrellas)</option>
+                    <option value="2">★★☆☆☆ (2 estrellas)</option>
+                    <option value="1">★☆☆☆☆ (1 estrella)</option>
+                </select>
+            </div>
+            <textarea id="resena-comentario" rows="3" placeholder="Contá cómo te resultó el producto..." required style="width:100%; padding:10px 12px; border-radius:6px; border:1px solid #168cff; background:#05070d; color:#fff; resize:vertical;"></textarea>
+            <div>
+                <button type="submit" class="btn-buy">Publicar reseña</button>
+            </div>
+        </form>
+
+        <div id="lista-resenas-reales" class="reviews-grid"></div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-logo">NEXORA<span>.</span></div>
+    <p class="footer-slogan">Tecnología sin límites.</p>
+    <div class="footer-links">
+        <a href="index.html">Inicio</a>
+        <a href="https://www.instagram.com/nexorahx/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div class="footer-line"></div>
+    <p class="footer-copy">© 2026 NEXORA. Todos los derechos reservados.</p>
+</footer>
+
+<script src="carrito.js"></script>
+</body>
+</html>
